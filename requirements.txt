@@ -1,0 +1,10 @@
+bertopic
+sentence-transformers
+umap-learn
+hdbscan
+scikit-learn
+pandas
+google-api-python-client
+tqdm
+plotly
+jupyter
