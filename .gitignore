@@ -1,0 +1,15 @@
+.env
+.env.*
+*.csv
+!results/topic_summary.csv
+*.parquet
+*.pkl
+*.joblib
+*.npy
+*.npz
+.ipynb_checkpoints/
+__pycache__/
+.venv/
+venv/
+outputs/
+data/
