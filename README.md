@@ -17,7 +17,9 @@ flowchart TD
  G --> H[Topic labeling and visualization]
 ```
 
-## Recorded results
+## Recorded results (historical)
+
+The figures below were recorded from the author's executed notebook. The published notebook contains no stored outputs, so they cannot be regenerated or checked from this repository alone. Only the top-10 topic table is backed by [`results/topic_summary.csv`](results/topic_summary.csv).
 
 | Metric | Value |
 |---|---:|
@@ -53,13 +55,27 @@ Exp5 and Exp6 code is present, but their numerical outputs are absent in the sub
 
 The denominator is the historical corpus of 4,511 comments, including noise. The largest individual topic concerns support for military personnel; other topics include military service experiences, security policy, government response and incident responsibility. These findings do not represent the entire population.
 
+## Verification status
+
+| Item | Status |
+|---|---|
+| Pipeline: `jhgan/ko-sroberta-multitask` embeddings, UMAP, HDBSCAN, c-TF-IDF, KeyBERTInspired | Verifiable in the notebook code |
+| Baseline settings (`n_neighbors=15`, `n_components=5`, `min_cluster_size=30`, `min_samples=5`) | Match the notebook code |
+| Experiment runner for Exp1-Exp6 | Present in the notebook; per-experiment outputs are not stored |
+| Collected and preprocessed comment counts (4,950 and 4,511), topic count (32), noise (1,572; 34.85%) | Recorded only; not verifiable here. Separately supplied CSVs hold 3,962 raw and 3,631 cleaned records |
+| Top-10 topic counts, shares and manual labels | Match `results/topic_summary.csv` (labels are manual) |
+| Exp5 and Exp6 results | No numerical output in the submitted notebook |
+| Flan-T5 labeling experiment | Described in the report; no implementation in the notebook |
+
 ## Setup
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-Set the environment variable `YOUTUBE_API_KEY` before launching Jupyter, then open the notebook and run cells sequentially. New API collections can differ from historical results; review manually assigned topic labels after rerunning.
+Set the environment variable `YOUTUBE_API_KEY` before launching Jupyter (the notebook raises a `RuntimeError` if it is unset), then open the notebook and run cells sequentially.
+
+Environment: Jupyter notebook with a `python3` kernel. The exact Python version used for the recorded run is not documented, and the packages in `requirements.txt` are unpinned. The notebook has not been re-run end to end since the recorded analysis. New API collections can differ from historical results; review manually assigned topic labels after rerunning.
 
 ## Repository
 
